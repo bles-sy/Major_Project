@@ -1,0 +1,21 @@
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+
+# Dataset (downloaded by run_pipeline.py; ~1 GB, mixed image licences - never commit)
+backend/data/
+
+# Large cache of lung crops (rebuildable). features.npz (embeddings) IS committed so results reproduce fast.
+backend/cache/crops.npz
+backend/pipeline_log.txt
+
+# Node / build
+frontend/node_modules/
+frontend/dist/
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db

@@ -1,0 +1,230 @@
+[
+ {
+  "id": 292,
+  "fold": 1,
+  "true_label": "COVID-19 pneumonia",
+  "subtype": "Viral / COVID-19",
+  "note": "Patient 4 - CXR: diffuse consolidations, particularly visible in LUL. Patient required NIV with low-flow oxygen therapy.",
+  "clinical": {
+   "age": 46.0,
+   "temperature": null,
+   "pO2_saturation": null,
+   "leukocyte_count": null,
+   "neutrophil_count": null,
+   "lymphocyte_count": null,
+   "sex_male": null
+  },
+  "image": "samples/292.png",
+  "license": "CC BY-NC-SA 4.0",
+  "source": "https://www.eurorad.org/case/16745"
+ },
+ {
+  "id": 597,
+  "fold": 1,
+  "true_label": "COVID-19 pneumonia",
+  "subtype": "Viral / COVID-19",
+  "note": "A previously healthy 47-year-old male presented with a 1-week history of fever, vomiting, nausea, and epigastric pain. Laboratory studies were notable for lymphopenia (0.8\u00d7103/\u00b5L, normal range 0.9\u00d7103/\u00b5L \u2013 3.3\u00d7103/\u00b5L). Vitals signs were remarkable only for low-grade fever (37.9\u00b0C). He [MASK] no respiratory complaints or known sick contacts. Portable AP chest x-ray demonstrates diffuse peri-bronchial thickening and faint nodular opacities without focal consolidation.",
+  "clinical": {
+   "age": 47.0,
+   "temperature": 37.9,
+   "pO2_saturation": null,
+   "leukocyte_count": null,
+   "neutrophil_count": null,
+   "lymphocyte_count": 0.8,
+   "sex_male": 1.0
+  },
+  "image": "samples/597.png",
+  "license": "CC BY-NC-SA 4.0",
+  "source": "https://www.eurorad.org/case/16892"
+ },
+ {
+  "id": 42,
+  "fold": 1,
+  "true_label": "COVID-19 pneumonia",
+  "subtype": "Viral / COVID-19",
+  "note": "AP chest radiograph for CVC position shows the presence of extensive bilateral ground-glass opacities as demonstrated on the recent CT. Also right IJV catheter and ETT noted.",
+  "clinical": {
+   "age": 75.0,
+   "temperature": null,
+   "pO2_saturation": null,
+   "leukocyte_count": null,
+   "neutrophil_count": null,
+   "lymphocyte_count": null,
+   "sex_male": 1.0
+  },
+  "image": "samples/42.png",
+  "license": "CC BY-NC-SA",
+  "source": "https://radiopaedia.org/cases/covid-19-pneumonia-12"
+ },
+ {
+  "id": 507,
+  "fold": 0,
+  "true_label": "COVID-19 pneumonia",
+  "subtype": "Viral / COVID-19",
+  "note": "Presentation: Three days of high-grade fever with dry cough. . Imaging Notes: Bilateral air space patchy consolidations, mainly distributed in the right lung and left lower lung zone.. No pleural effusion.. No pneumothorax.. Discussion: Cardiac size appears normal.This is a young male patient came with a typical history of [MASK] : fever and dry cough.. The chest x-ray is typical for the disease in terms of patchy consolidations and lack pf pleural effusion and lymphadenopathy. The [MASK] test came positive, and there was no need to go for a chest CT scan.",
+  "clinical": {
+   "age": 40.0,
+   "temperature": null,
+   "pO2_saturation": null,
+   "leukocyte_count": null,
+   "neutrophil_count": null,
+   "lymphocyte_count": null,
+   "sex_male": 1.0
+  },
+  "image": "samples/507.png",
+  "license": "CC BY-NC-SA",
+  "source": "https://radiopaedia.org/cases/covid-19-pneumonia-80?lang=us"
+ },
+ {
+  "id": 533,
+  "fold": 1,
+  "true_label": "COVID-19 pneumonia",
+  "subtype": "Viral / COVID-19",
+  "note": "A previously healthy 47 years old man presented to the emergency department with cough and high fever (38.5\u00b0C) for five days. At admission, oxygen saturation was normal (SpO2 99%) and laboratory tests showed leukopenia (3.99\u00d710^3/?L, normal range 4.0-11\u00d710^3/\u03bcL) and mild elevated c-reactive protein (20 mg/L, normal range <0.5 md/dl). Chest X-ray performed 3 days later in antero-posterior view showed small bilateral basal consolidations.",
+  "clinical": {
+   "age": 47.0,
+   "temperature": null,
+   "pO2_saturation": null,
+   "leukocyte_count": null,
+   "neutrophil_count": null,
+   "lymphocyte_count": null,
+   "sex_male": 1.0
+  },
+  "image": "samples/533.png",
+  "license": "CC BY-NC-SA 4.0",
+  "source": "https://www.eurorad.org/case/16755"
+ },
+ {
+  "id": 210,
+  "fold": 0,
+  "true_label": "COVID-19 pneumonia",
+  "subtype": "Viral / COVID-19",
+  "note": "No significant findings [MASK] . In retrospect, a subtle ground-glass pattern can be seen in both lungs, with peripheral distribution.",
+  "clinical": {
+   "age": 70.0,
+   "temperature": null,
+   "pO2_saturation": 89.0,
+   "leukocyte_count": null,
+   "neutrophil_count": null,
+   "lymphocyte_count": null,
+   "sex_male": 1.0
+  },
+  "image": "samples/210.png",
+  "license": "CC BY-NC-SA",
+  "source": "https://radiopaedia.org/cases/covid-19-pneumonia-20?lang=us"
+ },
+ {
+  "id": 521,
+  "fold": 2,
+  "true_label": "Other pneumonia",
+  "subtype": "Lipoid",
+  "note": "Presentation: Increasing shortness of breath. Background history of colon adenocarcinoma. . Imaging Notes: Frontal semierect chest radiograph demonstrating ill-defined opacities in the left hilum. . Bibasal atelectasis. . No pleural effusions. . Repeat radiographs 7 and 14 days post treatment demonstrated no resolution of left hilar changes. . Discussion: Given patient's background and symptoms metastatic disease was of biggest concern and core biopsy was performed. Results of the histology as follows:. Left lung, core needle biopsy. Clinical details: 18 gauge core biopsy of left lung. Irregular mass like lesion. Background history right hemicolectomy for adenocarcinoma.. Gross description. Specimen container. Left lung core biopsy four cores of tissue ranging from 0.7 cm to 2 cm. Microscopy. Cores of lung parenchyma with a diffuse interstitial and intra-alveolar. Infiltrate of adipocytes and lipid-laden macrophages. A foreign body giant cell reaction is also present. There is no evidence of dysplasia or malignancy. The histological features are consistent with a [MASK] pneumonia",
+  "clinical": {
+   "age": 50.0,
+   "temperature": null,
+   "pO2_saturation": null,
+   "leukocyte_count": null,
+   "neutrophil_count": null,
+   "lymphocyte_count": null,
+   "sex_male": 1.0
+  },
+  "image": "samples/521.png",
+  "license": "CC BY-NC-SA",
+  "source": "https://radiopaedia.org/cases/lipoid-pneumonia-2?lang=us"
+ },
+ {
+  "id": 520,
+  "fold": 2,
+  "true_label": "Other pneumonia",
+  "subtype": "Bacterial / Legionella",
+  "note": "Presentation: Fevers, cough. . Imaging Notes: Predominantly mid to lower zone airspace opacity. No large pleural effusion.. Discussion: The chest x-ray features of [MASK] pneumonia are non-specific but include a mid-to-lower zone predominance of patchy consolidation and the condition is sometimes associated with pleural effusions (~ 30%). . Radiographic deterioration does not correlate well with clinical condition.",
+  "clinical": {
+   "age": 55.0,
+   "temperature": null,
+   "pO2_saturation": null,
+   "leukocyte_count": null,
+   "neutrophil_count": null,
+   "lymphocyte_count": null,
+   "sex_male": 0.0
+  },
+  "image": "samples/520.png",
+  "license": "CC BY-NC-SA",
+  "source": "https://radiopaedia.org/cases/legionella-pneumonia?lang=us"
+ },
+ {
+  "id": 529,
+  "fold": 3,
+  "true_label": "Other pneumonia",
+  "subtype": "Bacterial / Mycoplasma",
+  "note": "Presentation: History of dry cough for 2 weeks in a non smoker patient. . Imaging Notes: Pulmonary aeration is significantly increased bilaterally. There is marked bronchial wall thickening on the right and left in the peri-hilar zone extending to the lung base in keeping with inflammatory lower airways disease.There are non- segmental patchy lung opacities in the lower lobes bilaterally (right lower lobe posterior basal segment, left lower lobe anterior basal segment, right middle lobe medial segment). There is also increased interstitial markings with lower zone predominance.. [MASK] Discussion: The chest radiograph shows patchy non-segmental opacities bilaterally suggestive of atypical pneumonia. Given the patient's age and radiographic manifestation, [MASK] and [MASK] are the likely causative organisms. [MASK] and [MASK] pathogens may also create the radiological and clinical picture of an atypical pneumonia.. The nasal [MASK] DNA [MASK] was positive for [MASK] pneumoniae in this patient which correlated with the imaging findings",
+  "clinical": {
+   "age": 28.0,
+   "temperature": null,
+   "pO2_saturation": null,
+   "leukocyte_count": null,
+   "neutrophil_count": null,
+   "lymphocyte_count": null,
+   "sex_male": 0.0
+  },
+  "image": "samples/529.png",
+  "license": "CC BY-NC-SA",
+  "source": "https://radiopaedia.org/cases/atypical-pneumonia-mycoplasma?lang=us"
+ },
+ {
+  "id": 552,
+  "fold": 0,
+  "true_label": "Other pneumonia",
+  "subtype": "Bacterial / Nocardia",
+  "note": "A middle-aged, 45-year-old male patient with longstanding history of Human Immunodeficiency [MASK] (HIV) infection and severe immunosuppression (4 CD+ cells/mmc) unresponsive to antiretro[MASK] therapy, was hospitalised because of malaise, diarrhoea, weight loss and metabolic acidosis, without specific respiratory symptoms. Normally aerated lungs with a 3-cm subpleural consolidation in the right infraclavicular region, showing central cavitation (detailed view in C), suggesting a possible diagnosis of [MASK] .",
+  "clinical": {
+   "age": 45.0,
+   "temperature": null,
+   "pO2_saturation": null,
+   "leukocyte_count": null,
+   "neutrophil_count": null,
+   "lymphocyte_count": null,
+   "sex_male": 1.0
+  },
+  "image": "samples/552.png",
+  "license": "CC BY-NC-SA 4.0",
+  "source": "https://www.eurorad.org/case/10027"
+ },
+ {
+  "id": 534,
+  "fold": 3,
+  "true_label": "Other pneumonia",
+  "subtype": "Viral / Influenza / H1N1",
+  "note": "A 26-year-old male patient with acute myeloid leukemia and bone marrow transplant one year ago, presented with low-grade fever, dry cough and dyspnea for several days. He stated recent contact with several family members who had [MASK] like illnesses. Perihilar ground-glass opacities and consolidation are noted. Peripheral faint ground glass opacities are also suspected.",
+  "clinical": {
+   "age": 26.0,
+   "temperature": null,
+   "pO2_saturation": null,
+   "leukocyte_count": null,
+   "neutrophil_count": null,
+   "lymphocyte_count": null,
+   "sex_male": 1.0
+  },
+  "image": "samples/534.png",
+  "license": "CC BY-NC-SA 4.0",
+  "source": "https://www.eurorad.org/case/8257"
+ },
+ {
+  "id": 44,
+  "fold": 2,
+  "true_label": "Other pneumonia",
+  "subtype": "Bacterial / Streptococcus",
+  "note": "Large consolidations in the right upper lobe, with abulging horizontal fissure, and right lower lobe.",
+  "clinical": {
+   "age": 65.0,
+   "temperature": null,
+   "pO2_saturation": null,
+   "leukocyte_count": null,
+   "neutrophil_count": null,
+   "lymphocyte_count": null,
+   "sex_male": null
+  },
+  "image": "samples/44.png",
+  "license": "CC BY-NC-SA",
+  "source": "https://radiopaedia.org/cases/streptococcus-pneumoniae-pneumonia-1"
+ }
+]

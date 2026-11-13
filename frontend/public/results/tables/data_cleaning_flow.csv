@@ -1,0 +1,6 @@
+step,images,patients
+All records in metadata.csv,950,472
+X-ray only (CT removed),866,449
+Frontal views only (PA / AP),782,449
+Pneumonia with a known cause,605,368
+"Image file present, duplicates removed",605,368
