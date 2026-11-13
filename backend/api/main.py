@@ -10,6 +10,7 @@ POST /api/predict/upload         -> predict a new X-ray (+ optional notes / clin
 import base64
 import io
 import json
+import os
 import threading
 
 import joblib
@@ -31,22 +32,45 @@ _lock = threading.Lock()
 _state: dict = {}
 
 
+DEMO_DIR = C.ROOT / "demo"
+
+
+def _load_full():
+    """Local mode: the full dataset + cache. Rows are indexed by their dataset id."""
+    df, _ = data.load_clean()
+    feats = features.build_or_load(df)
+    R = M.make_raw(df, feats)
+    return R, feats["crops"], {i: i for i in range(len(df))}, C.RESULTS_DIR
+
+
+def _load_demo():
+    """Online mode: only the 12 demo patients (see make_demo_bundle.py)."""
+    z = np.load(DEMO_DIR / "demo_bundle.npz")
+    R = {k: z[k] for k in ("img", "txt", "tab", "m_img", "m_txt")}
+    R["text"] = [str(t) for t in z["text"]]
+    return R, z["crops"], {int(i): pos for pos, i in enumerate(z["ids"])}, DEMO_DIR
+
+
 def S() -> dict:
     """Loads everything once, on first use."""
     with _lock:
         if _state:
             return _state
-        if not (C.CACHE_DIR / "features.npz").exists() or not (C.MODELS_DIR / "fold_0.joblib").exists():
+        if not (C.MODELS_DIR / "fold_0.joblib").exists():
             raise HTTPException(503, "Models not trained yet. Run: python run_pipeline.py")
-        df, _ = data.load_clean()
-        feats = features.build_or_load(df)
-        res = json.loads((C.RESULTS_DIR / "results.json").read_text())
+        if os.environ.get("DEMO_MODE") != "1" and (C.DATA_DIR / "metadata.csv").exists() and (C.CACHE_DIR / "features.npz").exists():
+            R, crops, row, res_dir = _load_full()
+        elif (DEMO_DIR / "demo_bundle.npz").exists():
+            R, crops, row, res_dir = _load_demo()
+        else:
+            raise HTTPException(503, "No data. Run python run_pipeline.py (or make_demo_bundle.py for the online demo).")
+        res = json.loads((res_dir / "results.json").read_text())
         best_key = next(m["key"] for m in M.MODEL_INFO if m["name"] == res["best_fusion"])
         folds = [joblib.load(C.MODELS_DIR / f"fold_{f}.joblib") for f in range(C.N_FOLDS)]
-        _state.update(df=df, feats=feats, R=M.make_raw(df, feats), folds=folds, best=best_key,
+        _state.update(R=R, crops=crops, row=row, folds=folds, best=best_key,
                       encoder=features.ImageEncoder(),
                       heads=[E.image_head(f["prep"], f["models"]["image"]) for f in folds],
-                      samples=json.loads((C.RESULTS_DIR / "samples.json").read_text()))
+                      samples=json.loads((res_dir / "samples.json").read_text()))
         return _state
 
 
@@ -123,8 +147,9 @@ def predict_sample(req: SampleRequest):
         raise HTTPException(404, "Unknown sample")
     if not (req.use_image or req.use_notes or req.use_clinical):
         raise HTTPException(400, "Keep at least one modality switched on")
-    R1 = M.drop_modalities(M.subset(st["R"], [req.id]), drops(req.use_image, req.use_notes, req.use_clinical))
-    out = predict(R1, [s["fold"]], st["feats"]["crops"][req.id], req.use_image and req.heatmap)
+    r = st["row"][req.id]
+    R1 = M.drop_modalities(M.subset(st["R"], [r]), drops(req.use_image, req.use_notes, req.use_clinical))
+    out = predict(R1, [s["fold"]], st["crops"][r], req.use_image and req.heatmap)
     out.update(true_label=s["true_label"], masked_note=s["note"] if req.use_notes else "",
                model_note=f"Predicted by the fold-{s['fold'] + 1} models, which never saw this patient during training.")
     return out

@@ -84,3 +84,67 @@ export function Meter({ label, value, color }: { label: string; value: number; c
     </div>
   );
 }
+
+/* ---------- readable-page building blocks ---------- */
+export type Tone = "good" | "warn" | "neutral";
+
+/** Row of 2–4 headline findings shown at the top of a page. */
+export function Takeaways({ items }: { items: { v: React.ReactNode; t: React.ReactNode; d?: React.ReactNode; tone?: Tone }[] }) {
+  return (
+    <div className="takeaways">
+      {items.map((x, i) => (
+        <div key={i} className={`card take ${x.tone ?? "neutral"}`}>
+          <div className="v">{x.v}</div>
+          <b>{x.t}</b>
+          {x.d && <p>{x.d}</p>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Chips that jump to sections further down the page. */
+export function OnThisPage({ items }: { items: { id: string; label: string }[] }) {
+  return (
+    <nav className="toc" aria-label="On this page">
+      <span className="muted">Jump to</span>
+      {items.map((x) => (
+        <button key={x.id} className="pill" onClick={() => document.getElementById(x.id)?.scrollIntoView({ behavior: "smooth", block: "start" })}>{x.label}</button>
+      ))}
+    </nav>
+  );
+}
+
+/** A question, its one-line answer, one visual, and the fine print folded away. */
+export function Section(props: {
+  id: string; n?: number; q: React.ReactNode; answer?: React.ReactNode; tone?: Tone;
+  children?: React.ReactNode; details?: React.ReactNode; detailsLabel?: string;
+}) {
+  return (
+    <section id={props.id} className="card qa section">
+      <div className="qa-head">
+        {props.n != null && <span className="qn">{props.n}</span>}
+        <div>
+          <h3>{props.q}</h3>
+          {props.answer && <p className={`answer ${props.tone ?? "good"}`}>{props.answer}</p>}
+        </div>
+      </div>
+      {props.children}
+      {props.details && (
+        <details className="more">
+          <summary>{props.detailsLabel ?? "Show the details"}</summary>
+          <div className="more-body">{props.details}</div>
+        </details>
+      )}
+    </section>
+  );
+}
+
+/** Two-option switch, e.g. "Key models" vs "All models". */
+export function Seg<T extends string>({ value, set, options }: { value: T; set: (v: any) => void; options: [T, string][] }) {
+  return (
+    <div className="seg">
+      {options.map(([v, l]) => <button key={v} className={v === value ? "on" : ""} onClick={() => set(v)}>{l}</button>)}
+    </div>
+  );
+}

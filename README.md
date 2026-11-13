@@ -61,6 +61,27 @@ npm run dev        # open http://localhost:5173
 
 The Results, Explainability and Robustness pages work even without the AI server. Only "Try a patient" needs it.
 
+## Deploy online for free
+
+**1. AI server → Hugging Face Spaces** (free CPU tier; it sleeps when unused and takes about a minute to wake up).
+It runs in demo mode from `backend/demo/` (the 12 demo patients only), so the 1 GB dataset is not needed.
+
+```powershell
+cd backend
+.\.venv\Scripts\python make_demo_bundle.py              # only after re-running the pipeline
+.\.venv\Scripts\python -m pip install huggingface_hub
+.\.venv\Scripts\hf auth login                            # token from huggingface.co/settings/tokens, "Write" access
+.\.venv\Scripts\python deploy_space.py YOUR_HF_USERNAME/pneumofusion-api
+```
+
+The first build takes about 10 minutes. The script prints the API URL, e.g. `https://your-hf-username-pneumofusion-api.hf.space`.
+
+**2. Website → Vercel.** At vercel.com/new, import this GitHub repo and set:
+- Root Directory: `frontend` (Vercel detects Vite)
+- Environment variable: `VITE_API_URL` = the API URL from step 1
+
+Every `git push` redeploys the website automatically.
+
 ## Outputs for the report
 
 - `frontend/public/results/tables/*.csv`: main results, significance tests, per-fold metrics, missing-modality, degradation, imbalance, data-cleaning flow

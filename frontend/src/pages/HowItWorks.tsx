@@ -84,7 +84,15 @@ export default function HowItWorks({ res, go }: { res: any; go: (p: string) => v
         </Card>
       </div>
 
-      <div className="section grid g2">
+      <div className="section callout good">
+        <b>Leakage audit:</b> {res.leakage_audit.notes_with_giveaway_words_before} notes contained give-away words
+        (COVID, SARS, PCR, germ names, 2020…). After masking: <b>{res.leakage_audit.notes_with_giveaway_words_after}</b>.
+      </div>
+
+      <details className="more card section">
+        <summary>About the data: cleaning steps, pneumonia types and how often each piece of information exists</summary>
+        <div className="more-body">
+      <div className="grid g2">
         <Card title="Data cleaning" sub="How many images and patients survive each step">
           <div className="tbl-wrap">
             <table>
@@ -107,12 +115,10 @@ export default function HowItWorks({ res, go }: { res: any; go: (p: string) => v
               <tbody>{d.availability.map((r: any) => <tr key={r.feature}><td>{LABELS[r.feature] ?? r.feature}</td><td>{r.covid_pct}%</td><td>{r.other_pct}%</td></tr>)}</tbody>
             </table>
           </div>
-          <div className="callout good" style={{ marginTop: 14 }}>
-            <b>Leakage audit:</b> {res.leakage_audit.notes_with_giveaway_words_before} notes contained give-away words
-            (COVID, SARS, PCR, germ names, 2020…). After masking: <b>{res.leakage_audit.notes_with_giveaway_words_after}</b>.
-          </div>
         </Card>
       </div>
+        </div>
+      </details>
 
       <div className="section callout">
         <b>Next:</b> try the model on a patient it has never seen.{" "}

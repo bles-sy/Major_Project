@@ -32,20 +32,28 @@ function useCount(target: number, ms = 900) {
   return v;
 }
 
+// Local: "" (Vite forwards /api to uvicorn). Online: the Hugging Face Space URL, set as VITE_API_URL when building.
+const API = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
+const OFFLINE = API
+  ? "The AI server is waking up (the free server sleeps when unused). Please wait a minute and try again."
+  : "The AI server is not running.";
+const api = (path: string, init: RequestInit) =>
+  fetch(API + path, init).catch(() => { throw new Error(OFFLINE); }).then(asJson);
+
 async function asJson(r: Response) {
-  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || "The AI server is not running.");
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || OFFLINE);
   return r.json();
 }
 const callSample = (id: number, u: Use, heatmap = true) =>
-  fetch("/api/predict/sample", {
+  api("/api/predict/sample", {
     method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ id, use_image: u.image, use_notes: u.notes, use_clinical: u.clinical, heatmap }),
-  }).then(asJson);
+  });
 function callUpload(fd: FormData, u: Use) {
   const f = new FormData();
   fd.forEach((v, k) => f.append(k, v));
   f.set("use_notes", String(u.notes)); f.set("use_clinical", String(u.clinical));
-  return fetch("/api/predict/upload", { method: "POST", body: f }).then(asJson);
+  return api("/api/predict/upload", { method: "POST", body: f });
 }
 
 type Upload = { fd: FormData; thumb: string; note: string; clinical: Record<string, number | null> };
