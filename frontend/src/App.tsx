@@ -41,7 +41,7 @@ export default function App() {
             <div className="logo"><Icon n="lungs" s={22} /></div>
             <div>
               <b>PneumoFusion AI</b>
-              <small>Explainable multimodal pneumonia typing</small>
+              <small>Explainable AI for Pneumonia Type Identification</small>
             </div>
           </div>
           <nav className="tabs">
