@@ -5,18 +5,22 @@ import Results from "./pages/Results";
 import Explain from "./pages/Explain";
 import Robustness from "./pages/Robustness";
 import Limitations from "./pages/Limitations";
+import { Icon } from "./lib";
 
 const PAGES = [
   { id: "how", label: "How it works", C: HowItWorks },
   { id: "try", label: "Try a patient", C: TryPatient },
   { id: "results", label: "Results", C: Results },
   { id: "explain", label: "Explainability", C: Explain },
-  { id: "robust", label: "Robustness & checks", C: Robustness },
-  { id: "limits", label: "Limitations & future work", C: Limitations },
+  { id: "robust", label: "Robustness", C: Robustness },
+  { id: "limits", label: "Limitations", C: Limitations },
 ];
 
 export default function App() {
-  const [page, setPage] = useState(() => location.hash.slice(1) || "how");
+  const [page, setPage] = useState(() => {
+    const h = location.hash.slice(1);
+    return PAGES.some((p) => p.id === h) ? h : "how";
+  });
   const [res, setRes] = useState<any>(null);
   const [err, setErr] = useState("");
 
@@ -30,14 +34,14 @@ export default function App() {
 
   const Page = (PAGES.find((p) => p.id === page) ?? PAGES[0]).C;
   return (
-    <>
+    <div className="neo">
       <header className="top">
         <div className="shell">
           <div className="brand">
-            <div className="logo">AI</div>
+            <div className="logo"><Icon n="lungs" s={22} /></div>
             <div>
-              <h1>Explainable Multimodal AI for Early Identification of Pneumonia Type</h1>
-              <small>COVID-19 pneumonia vs. other pneumonia · chest X-ray + doctor's notes + clinical numbers</small>
+              <b>PneumoFusion AI</b>
+              <small>Explainable multimodal pneumonia typing</small>
             </div>
           </div>
           <nav className="tabs">
@@ -52,10 +56,10 @@ export default function App() {
         {!res && !err && <p className="muted">Loading results…</p>}
         {res && <Page res={res} go={setPage} />}
         <footer>
-          Research prototype for an academic project. Not a medical device and not for clinical use.
-          Data: COVID-19 Image Data Collection (Cohen et al., 2020).
+          PneumoFusion AI · Explainable Multimodal AI for Early Identification of Pneumonia Type · research prototype, not for clinical use.
+          <br />Data: COVID-19 Image Data Collection (Cohen et al., 2020).
         </footer>
       </main>
-    </>
+    </div>
   );
 }

@@ -57,7 +57,7 @@ export default function Explain({ res }: { res: any }) {
               <XAxis type="number" />
               <YAxis type="category" dataKey="label" width={110} />
               <Tooltip content={<TT fmt={f3} />} cursor={{ fill: "var(--surface-2)" }} />
-              <Bar isAnimationActive={false} dataKey="mean_abs_shap" name="Mean |SHAP|" fill="#009E73" radius={[0, 4, 4, 0]} barSize={16} />
+              <Bar isAnimationActive={false} dataKey="mean_abs_shap" name="Mean |SHAP|" fill="#f07c7c" radius={[0, 4, 4, 0]} barSize={16} />
             </BarChart>
           </ResponsiveContainer>
           <div className="tbl-wrap"><table>
@@ -74,17 +74,17 @@ export default function Explain({ res }: { res: any }) {
           {Object.entries(att.by_class).map(([cls, v]: any) => (
             <div key={cls} style={{ marginBottom: 12 }}>
               <b>{cls}</b>
-              <Meter label="X-ray" value={v.img} color="#0072B2" />
-              <Meter label="Doctor's notes" value={v.txt} color="#E69F00" />
-              <Meter label="Clinical numbers" value={v.tab} color="#009E73" />
+              <Meter label="X-ray" value={v.img} color="#4aa8e0" />
+              <Meter label="Doctor's notes" value={v.txt} color="#f2b45a" />
+              <Meter label="Clinical numbers" value={v.tab} color="#f07c7c" />
             </div>
           ))}
           {att.all_three_available?.img != null && (
             <div>
               <b>Patients with all three sources available</b>
-              <Meter label="X-ray" value={att.all_three_available.img} color="#0072B2" />
-              <Meter label="Doctor's notes" value={att.all_three_available.txt} color="#E69F00" />
-              <Meter label="Clinical numbers" value={att.all_three_available.tab} color="#009E73" />
+              <Meter label="X-ray" value={att.all_three_available.img} color="#4aa8e0" />
+              <Meter label="Doctor's notes" value={att.all_three_available.txt} color="#f2b45a" />
+              <Meter label="Clinical numbers" value={att.all_three_available.tab} color="#f07c7c" />
             </div>
           )}
         </Card>

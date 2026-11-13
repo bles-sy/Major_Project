@@ -2,14 +2,30 @@ import React from "react";
 
 // One fixed colour per model, used on every chart (colour follows the model, never its rank).
 export const MODEL_COLORS: Record<string, string> = {
-  "Image only": "#0072B2",
-  "Text only": "#E69F00",
-  "Tabular only": "#009E73",
-  "Early fusion": "#CC79A7",
-  "Intermediate fusion": "#56B4E9",
-  "Late fusion": "#D55E00",
-  "Attention fusion": "#7B61C9",
+  "Image only": "#4aa8e0",
+  "Text only": "#f2b45a",
+  "Tabular only": "#f07c7c",
+  "Early fusion": "#e28ac0",
+  "Intermediate fusion": "#9fd8f5",
+  "Late fusion": "#5fe39a",
+  "Attention fusion": "#a08cf0",
 };
+
+/* small stroke icon set */
+const ICONS: Record<string, string> = {
+  lungs: "M12 3v7M12 10c-1.2 1.4-2.6 2.2-4.3 2.2C5.9 12.2 4 14 4 17.5 4 20 5.6 21 7 21c2.6 0 5-2.4 5-6.5V10zM12 10c1.2 1.4 2.6 2.2 4.3 2.2 1.8 0 3.7 1.8 3.7 5.3 0 2.5-1.6 3.5-3 3.5-2.6 0-5-2.4-5-6.5V10z",
+  why: "M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 21h6",
+  eye: "M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+  bars: "M12 20V10M18 20V4M6 20v-4",
+  sliders: "M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6",
+  note: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8",
+  upload: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12",
+  chev: "M9 18l6-6-6-6",
+  x: "M18 6L6 18M6 6l12 12",
+};
+export const Icon = ({ n, s = 20 }: { n: string; s?: number }) => (
+  <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[n]} /></svg>
+);
 
 export const f3 = (v: number | null | undefined) => (v == null ? "–" : v.toFixed(3));
 export const pct = (v: number | null | undefined) => (v == null ? "–" : `${(v * 100).toFixed(1)}%`);

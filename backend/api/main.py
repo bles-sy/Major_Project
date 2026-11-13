@@ -112,6 +112,7 @@ class SampleRequest(BaseModel):
     use_image: bool = True
     use_notes: bool = True
     use_clinical: bool = True
+    heatmap: bool = True   # false = faster (used for the "what if" comparisons)
 
 
 @app.post("/api/predict/sample")
@@ -123,7 +124,7 @@ def predict_sample(req: SampleRequest):
     if not (req.use_image or req.use_notes or req.use_clinical):
         raise HTTPException(400, "Keep at least one modality switched on")
     R1 = M.drop_modalities(M.subset(st["R"], [req.id]), drops(req.use_image, req.use_notes, req.use_clinical))
-    out = predict(R1, [s["fold"]], st["feats"]["crops"][req.id], req.use_image)
+    out = predict(R1, [s["fold"]], st["feats"]["crops"][req.id], req.use_image and req.heatmap)
     out.update(true_label=s["true_label"], masked_note=s["note"] if req.use_notes else "",
                model_note=f"Predicted by the fold-{s['fold'] + 1} models, which never saw this patient during training.")
     return out
