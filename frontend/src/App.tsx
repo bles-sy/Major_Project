@@ -25,7 +25,7 @@ export default function App() {
   const [err, setErr] = useState("");
 
   useEffect(() => {
-    fetch("/results/results.json")
+    fetch("results/results.json")
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then(setRes)
       .catch(() => setErr("No results yet. Run  python run_pipeline.py  in the backend folder first."));

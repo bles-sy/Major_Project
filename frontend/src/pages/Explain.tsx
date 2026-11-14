@@ -31,7 +31,7 @@ function Stack({ label, v }: { label: string; v: any }) {
 function Figure({ x }: { x: any }) {
   return (
     <figure>
-      <img src={`/results/${x.heatmap}`} alt={`Grad-CAM, true ${x.true}`} loading="lazy" />
+      <img src={`results/${x.heatmap}`} alt={`Grad-CAM, true ${x.true}`} loading="lazy" />
       <figcaption>
         True: <span className={`pill ${x.true === "COVID-19" ? "covid" : "other"}`}>{x.true}</span><br />
         Image model P(COVID) {pct(x.p_covid_image_model)} · {x.license}
@@ -127,7 +127,7 @@ export default function Explain({ res }: { res: any }) {
             Bars are mean |SHAP| values: the average size of each number's push on the clinical-numbers model. Whether a lab value was
             recorded at all can differ between groups, so a rarely recorded value can look important for the wrong reason.
           </p>
-          <a href={`/results/${res.explain.shap_image}`} target="_blank">Open the full SHAP summary plot →</a>
+          {!import.meta.env.VITE_ARTIFACT && <a href={`results/${res.explain.shap_image}`} target="_blank">Open the full SHAP summary plot →</a>}
         </>}>
         <ResponsiveContainer width="100%" height={shap.length * 34 + 30}>
           <BarChart data={shap} layout="vertical" margin={{ top: 4, right: 16, bottom: 4, left: 8 }}>

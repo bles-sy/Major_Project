@@ -77,7 +77,7 @@ export default function Results({ res }: { res: any }) {
       <Takeaways items={takeaways} />
       <OnThisPage items={[
         { id: "rank", label: "Best model" }, { id: "fusion", label: "Does combining help?" },
-        { id: "errors", label: "Mistakes & curves" }, { id: "memorise", label: "Memorising?" }, { id: "downloads", label: "Downloads" },
+        { id: "errors", label: "Mistakes & curves" }, { id: "memorise", label: "Memorising?" }, ...(import.meta.env.VITE_ARTIFACT ? [] : [{ id: "downloads", label: "Downloads" }]),
       ]} />
 
       <Section id="rank" n={1} q="Which model is best?"
@@ -233,19 +233,19 @@ export default function Results({ res }: { res: any }) {
           <small>Grey = training folds, coloured = held-out folds. The size of the gap shows how much each model overfits.</small>
         </>} />
 
-      <Section id="downloads" q="Downloads for the report" tone="neutral"
+      {!import.meta.env.VITE_ARTIFACT && <Section id="downloads" q="Downloads for the report" tone="neutral"
         answer="All tables (CSV) and figures (PNG) behind this page."
         detailsLabel="Show download links"
         details={<>
           <p className="muted">Tables (CSV)</p>
-          <div className="toggles">{TABLES.map((t) => <a key={t} className="pill" href={`/results/tables/${t}.csv`} download>{t}.csv</a>)}</div>
+          <div className="toggles">{TABLES.map((t) => <a key={t} className="pill" href={`results/tables/${t}.csv`} download>{t}.csv</a>)}</div>
           <p className="muted">Figures (PNG)</p>
           <div className="toggles">
-            {res.report_figures.concat([res.explain.shap_image]).map((f: string) => <a key={f} className="pill" href={`/results/${f}`} target="_blank">{f.split("/").pop()}</a>)}
+            {res.report_figures.concat([res.explain.shap_image]).map((f: string) => <a key={f} className="pill" href={`results/${f}`} target="_blank">{f.split("/").pop()}</a>)}
           </div>
           <p className="muted">Full conclusion text</p>
           <p>{res.conclusion}</p>
-        </>} />
+        </>} />}
     </>
   );
 }

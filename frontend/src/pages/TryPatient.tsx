@@ -44,16 +44,36 @@ async function asJson(r: Response) {
   if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || OFFLINE);
   return r.json();
 }
-const callSample = (id: number, u: Use, heatmap = true) =>
-  api("/api/predict/sample", {
+// Saved answers for the 12 demo patients (every on/off combination of the three sources), made from the real
+// models by the AI server. Used when no AI server is reachable, so the demo also works as a static website.
+const saved: Record<number, Promise<any>> = {};
+let serverDown = false;
+function savedSample(id: number, u: Use) {
+  saved[id] ??= fetch(`results/offline/${id}.json`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(OFFLINE))));
+  return saved[id].then((d) => {
+    const o = d.results[`${+u.image}${+u.notes}${+u.clinical}`];
+    if (!o) throw new Error("Keep at least one modality switched on");
+    return { ...o, xray_png: d.xray_png };
+  });
+}
+const callSample = (id: number, u: Use, heatmap = true): Promise<any> =>
+  serverDown ? savedSample(id, u) : api("/api/predict/sample", {
     method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ id, use_image: u.image, use_notes: u.notes, use_clinical: u.clinical, heatmap }),
+  }).catch((e) => {
+    if (/at least one/i.test(e.message)) throw e;
+    serverDown = true;
+    return savedSample(id, u).catch(() => { throw e; });
   });
 function callUpload(fd: FormData, u: Use) {
   const f = new FormData();
   fd.forEach((v, k) => f.append(k, v));
   f.set("use_notes", String(u.notes)); f.set("use_clinical", String(u.clinical));
-  return api("/api/predict/upload", { method: "POST", body: f });
+  return api("/api/predict/upload", { method: "POST", body: f }).catch((e) => {
+    throw serverDown || e.message === OFFLINE
+      ? new Error("Uploading your own X-ray needs the AI server, which is not running here. The 12 demo patients still work.")
+      : e;
+  });
 }
 
 type Upload = { fd: FormData; thumb: string; note: string; clinical: Record<string, number | null> };
@@ -72,7 +92,7 @@ export default function TryPatient() {
   const req = useRef(0);
 
   useEffect(() => {
-    fetch("/results/samples.json").then((r) => r.json()).then((s) => { setSamples(s); pick(s[0]); })
+    fetch("results/samples.json").then((r) => r.json()).then((s) => { setSamples(s); pick(s[0]); })
       .catch(() => setErr("No samples yet. Run the pipeline first."));
     const k = (e: KeyboardEvent) => e.key === "Escape" && setModal(null);
     addEventListener("keydown", k);
@@ -133,7 +153,7 @@ export default function TryPatient() {
             <div className="neo-strip">
               {samples.map((s, i) => (
                 <button key={s.id} className={`neo-thumb ${sel?.id === s.id ? "on" : ""}`} onClick={() => pick(s)} aria-label={`Patient ${i + 1}`}>
-                  <img src={`/results/${s.image}`} alt="" /><span>{i + 1}</span>
+                  <img src={`results/${s.image}`} alt="" /><span>{i + 1}</span>
                 </button>
               ))}
             </div>
@@ -175,7 +195,7 @@ export default function TryPatient() {
         <div className="neo-col">
           <div className="neo-hero">
             {out?.xray_png ? <img className="base" src={out.xray_png} alt="Lung crop of the chest X-ray" />
-              : (up || sel) && <img className="base" src={up ? up.thumb : `/results/${sel.image}`} alt="Chest X-ray" />}
+              : (up || sel) && <img className="base" src={up ? up.thumb : `results/${sel.image}`} alt="Chest X-ray" />}
             {out?.heatmap_png && use.image && <img src={out.heatmap_png} alt="Grad-CAM heatmap" style={{ opacity: heat / 100 }} />}
             {busy && <div className="neo-scan" />}
             <div className="neo-hero-tag"><span className="chip green">{busy ? "Analysing…" : use.image ? "AI heatmap overlay" : "X-ray switched off"}</span></div>
